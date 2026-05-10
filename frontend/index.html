@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenRisk — Chronic Disease Risk Predictor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">Gen<span>Risk</span></div>
+    <nav>
+      <a href="#form-section">Assess Risk</a>
+      <a href="#about">About</a>
+      <a href="http://localhost:8000/docs" target="_blank">API Docs ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"><div class="dna-helix" id="helix"></div></div>
+    <div class="hero-content">
+      <div class="hero-tag">ML + Genomics</div>
+      <h1>Know Your Risk.<br /><em>Before It Knows You.</em></h1>
+      <p>Enter your clinical data and optionally upload your genetic file to get AI-powered risk predictions across 8 chronic diseases.</p>
+      <a href="#form-section" class="btn-primary">Start Assessment →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>8</span><label>Diseases</label></div>
+      <div class="stat"><span>30+</span><label>SNPs Mapped</label></div>
+      <div class="stat"><span>2000+</span><label>Training Samples</label></div>
+    </div>
+  </section>
+
+  <main id="form-section">
+    <div class="form-wrapper">
+      <div class="form-header">
+        <h2>Risk Assessment Form</h2>
+        <p>Fill in your health metrics. All fields are required for accurate prediction.</p>
+      </div>
+      <form id="risk-form" novalidate>
+
+        <div class="form-section-title"><span class="section-num">01</span> Personal Metrics</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="age">Age <span class="unit">years</span></label>
+            <input type="number" id="age" min="1" max="120" placeholder="e.g. 35" required />
+          </div>
+          <div class="field">
+            <label for="bmi">BMI <span class="unit">kg/m²</span></label>
+            <input type="number" id="bmi" step="0.1" min="10" max="70" placeholder="e.g. 24.5" required />
+          </div>
+        </div>
+
+        <div class="form-section-title"><span class="section-num">02</span> Lifestyle Factors</div>
+        <div class="form-grid four-col">
+          <div class="field toggle-field">
+            <label>Smoking</label>
+            <div class="toggle-group" data-name="Smoking">
+              <button type="button" class="tog active" data-val="0">No</button>
+              <button type="button" class="tog" data-val="1">Yes</button>
+            </div>
+          </div>
+          <div class="field toggle-field">
+            <label>Exercise Regularly</label>
+            <div class="toggle-group" data-name="Exercise">
+              <button type="button" class="tog" data-val="0">No</button>
+              <button type="button" class="tog active" data-val="1">Yes</button>
+            </div>
+          </div>
+          <div class="field toggle-field">
+            <label>Alcohol Use</label>
+            <div class="toggle-group" data-name="Alcohol">
+              <button type="button" class="tog active" data-val="0">No</button>
+              <button type="button" class="tog" data-val="1">Yes</button>
+            </div>
+          </div>
+          <div class="field toggle-field">
+            <label>Healthy Diet</label>
+            <div class="toggle-group" data-name="Diet">
+              <button type="button" class="tog" data-val="0">Poor</button>
+              <button type="button" class="tog active" data-val="1">Good</button>
+            </div>
+          </div>
+          <div class="field toggle-field">
+            <label>Family History of Chronic Disease</label>
+            <div class="toggle-group" data-name="Family_History">
+              <button type="button" class="tog active" data-val="0">No</button>
+              <button type="button" class="tog" data-val="1">Yes</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-title"><span class="section-num">03</span> Clinical Measurements</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bp">Systolic BP <span class="unit">mmHg</span></label>
+            <input type="number" id="bp" min="60" max="250" placeholder="e.g. 120" required />
+          </div>
+          <div class="field">
+            <label for="cholesterol">Total Cholesterol <span class="unit">mg/dL</span></label>
+            <input type="number" id="cholesterol" min="100" max="400" placeholder="e.g. 190" required />
+          </div>
+          <div class="field">
+            <label for="glucose">Fasting Glucose <span class="unit">mg/dL</span></label>
+            <input type="number" id="glucose" min="50" max="400" placeholder="e.g. 95" required />
+          </div>
+          <div class="field">
+            <label for="creatinine">Creatinine <span class="unit">mg/dL</span></label>
+            <input type="number" id="creatinine" step="0.01" min="0.3" max="15" placeholder="e.g. 0.9" required />
+          </div>
+          <div class="field">
+            <label for="alt">ALT (Liver Enzyme) <span class="unit">U/L</span></label>
+            <input type="number" id="alt" min="1" max="500" placeholder="e.g. 25" required />
+          </div>
+        </div>
+
+        <div class="form-section-title"><span class="section-num">04</span> Genetic Data <span class="optional-tag">Optional</span></div>
+        <div class="genetic-upload-area" id="drop-zone">
+          <div class="upload-icon">🧬</div>
+          <p>Drop your <strong>.vcf</strong> or <strong>.csv</strong> file here</p>
+          <p class="upload-sub">CSV must have columns: <code>rsid, genotype</code> — VCF standard format</p>
+          <label class="btn-upload" for="genetic-file">Browse File</label>
+          <input type="file" id="genetic-file" accept=".vcf,.csv" hidden />
+          <div id="file-name" class="file-name-label"></div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span id="btn-text">Analyse Risk →</span>
+            <span id="btn-loader" class="loader hidden"></span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <section id="results-section" class="hidden">
+    <div class="results-wrapper">
+      <div class="results-header">
+        <h2>Your Risk Profile</h2>
+        <p id="results-subtitle"></p>
+      </div>
+      <div id="disease-cards" class="disease-grid"></div>
+      <div id="genetic-panel" class="genetic-panel hidden">
+        <h3>🧬 Genetic Findings</h3>
+        <div id="genetic-list"></div>
+      </div>
+      <div class="disclaimer">
+        ⚠️ This tool is for educational/research purposes only. It is not a medical diagnosis.
+        Always consult a qualified healthcare professional.
+      </div>
+      <button class="btn-reset" onclick="resetForm()">← Run Another Assessment</button>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">📋</div>
+          <h4>Input Clinical Data</h4>
+          <p>Age, BMI, lifestyle factors, blood work metrics — the same data used in clinical settings.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">🧬</div>
+          <h4>Optional Genetic Upload</h4>
+          <p>Upload a VCF or CSV with your SNP data. 30+ known risk variants across 8 diseases are mapped.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">🤖</div>
+          <h4>ML Prediction</h4>
+          <p>A Random Forest model trained on 2000 samples produces probability scores per disease.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">📊</div>
+          <h4>Risk Report</h4>
+          <p>Get Low / Moderate / High risk levels with percentages and genetic modifier breakdown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>GenRisk — Built with FastAPI + scikit-learn · <a href="http://localhost:8000/docs" target="_blank">API Docs</a></p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
