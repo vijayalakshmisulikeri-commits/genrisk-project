@@ -11,9 +11,9 @@ document.querySelectorAll(".toggle-group").forEach(group => {
 });
 
 // ── Genetic file upload ───────────────────────────────────────────────────
-const dropZone   = document.getElementById("drop-zone");
-const fileInput  = document.getElementById("genetic-file");
-const fileLabel  = document.getElementById("file-name");
+const dropZone  = document.getElementById("drop-zone");
+const fileInput = document.getElementById("genetic-file");
+const fileLabel = document.getElementById("file-name");
 
 dropZone.addEventListener("click", () => fileInput.click());
 dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
@@ -125,15 +125,31 @@ function displayResults(result, hasGenetics) {
     card.className = `disease-card ${level}`;
     card.style.animationDelay = `${delay}ms`;
     delay += 60;
+
     const geneticNote = val.genetic_modifier !== 0
       ? `<div class="card-genetic">🧬 ${val.genetic_modifier > 0 ? "+" : ""}${val.genetic_modifier}% genetic modifier</div>`
       : "";
+
+    // Build preventions list
+    const preventions = val.preventions || [];
+    const prevHTML = preventions.length > 0 ? `
+      <div class="card-preventions">
+        <div class="prev-title">💊 Prevention Tips</div>
+        <ul class="prev-list">
+          ${preventions.map(p => `<li>${p}</li>`).join("")}
+        </ul>
+      </div>` : "";
+
     card.innerHTML = `
       <div class="card-disease">${val.label}</div>
       <div class="card-prob">${val.probability}%</div>
       <span class="card-risk-label">${val.risk_level} Risk</span>
-      <div class="card-bar-wrap"><div class="card-bar" style="width:0%" data-width="${val.probability}%"></div></div>
-      ${geneticNote}`;
+      <div class="card-bar-wrap">
+        <div class="card-bar" style="width:0%" data-width="${val.probability}%"></div>
+      </div>
+      ${geneticNote}
+      ${prevHTML}
+    `;
     cardsDiv.appendChild(card);
   });
 
@@ -159,8 +175,8 @@ function displayResults(result, hasGenetics) {
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 function setLoading(on) {
-  const btn  = document.getElementById("submit-btn");
-  const text = document.getElementById("btn-text");
+  const btn    = document.getElementById("submit-btn");
+  const text   = document.getElementById("btn-text");
   const loader = document.getElementById("btn-loader");
   btn.disabled = on;
   text.classList.toggle("hidden", on);

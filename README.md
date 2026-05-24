@@ -166,3 +166,10 @@ This tool is for **educational and research purposes only**. It is **not** a med
 ## 📄 License
 
 MIT License — free to use, modify, and distribute.
+
+
+## Screenshots
+
+![Home Page](screenshots/home.png)
+![Risk Results](screenshots/results.png)
+![Genetic Analysis](screenshots/genetic.png)
